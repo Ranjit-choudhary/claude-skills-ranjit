@@ -15,6 +15,7 @@ Build interactive, single-file HTML study pages, published as artifacts (or save
 | Default theme | `light` (a dark toggle is always included) |
 | Chapter navigation | Back link to the course index only — no previous/next chapter links |
 | Index card style | Minimal: icon, course code, course name — no stats |
+| Course colours | Take each course's colour from its card on the master index (the coloured top stripe). `none` = keep the default indigo |
 
 ## 1. Ask first (one question round)
 
@@ -80,7 +81,8 @@ Progress and scores live in the viewer's browser, per page — an index page can
 
 ## 6. Design rules
 
-- Minimal and calm, like a clean paper page: hairline rules, one indigo accent, generous spacing. Fonts: Literata (headings), Source Sans 3 (body), JetBrains Mono (small labels). Content width ~820px.
+- Minimal and calm, like a clean paper page: hairline rules, one indigo accent, generous spacing.
+- **Course colour.** Every page of a course (chapter pages and its study index) uses that course's colour as the accent instead of the default indigo: look up the course card's colour on the master index and override `--accent` and `--accent-soft` for both themes, after the template's variables. Contrast comes before an exact match: keep the same hue but adjust the lightness until `--accent` has at least 4.5:1 contrast with `--bg` and with `--accent-soft` (light theme: usually a shade darker than the card colour; dark theme: a lighter tint). Example: a card colour of `#8A4FD1` becomes `--accent:#7B3FC6; --accent-soft:#F3ECFC` (light) and `--accent:#B993F0; --accent-soft:#241A36` (dark). Leave the meaning colours (good, bad, exam-important) unchanged. Fonts: Literata (headings), Source Sans 3 (body), JetBrains Mono (small labels). Content width ~820px.
 - Avoid AI-slop: no gradients, hero banners, everything-centred layouts, Inter, or emoji.
 - Colour carries meaning: blue = info, gold = exam-important, red = mistake, green = correct/done.
 - SVG diagrams: label everything; use `var(--text)`, `var(--accent)` etc. for strokes and fills; text ≥12px at mobile width.
