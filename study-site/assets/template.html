@@ -93,6 +93,7 @@ section.topic>h2::before{display:block;flex:0 0 100%;font:500 .72rem var(--mono)
 .pyq{border:1px solid var(--border);border-radius:8px;padding:.9rem 1.1rem;margin:1.2rem 0}
 .pyq .tag{display:inline-block;margin-bottom:.4rem;font:500 .68rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:.1rem .4rem}
 .pyq>p:first-of-type{margin-top:.2rem}
+.sk{font:600 .72rem var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin:.9rem 0 .25rem}
 details.answer{margin:.8rem 0 0;border:1px solid var(--border);border-radius:6px;padding:.5rem .9rem;background:var(--surface)}
 details.answer summary{cursor:pointer;font:600 .88rem var(--sans);color:var(--accent)}
 details.answer[open] summary{margin-bottom:.3rem}
@@ -235,12 +236,12 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 
   <!-- Course pages only: revision tools + likely exam questions (class "extra" keeps them out of the module count) -->
   <!--
-  <section class="topic extra" id="revision"><h2 data-kicker="Revise">Quick revision</h2>
+  <section class="topic extra" id="revision"><h2 data-kicker="Revise">Revision sheet</h2>
     <div class="cheatsheet"><p>…one-page summary: formulas, definitions, key diagrams…</p></div>
-    <div class="flashdeck"><div class="flash"><div class="front">Term</div><div class="back">Definition</div></div></div>
+    <!-- Flashcards only when the user asks: <div class="flashdeck"><div class="flash"><div class="front">Term</div><div class="back">Definition</div></div></div> -->
   </section>
   <section class="topic extra" id="likely"><h2 data-kicker="Practise">Likely exam questions</h2>
-    <div class="pyq"><span class="tag">Likely · Q1 · 5M</span><p>Full question…</p><details class="answer"><summary>Show solution</summary><p>Full worked solution…</p></details></div>
+    <div class="pyq"><span class="tag">Likely · Q1 · 5M</span><p>Full question…</p><details class="answer"><summary>Show solution</summary><h4 class="sk">Given</h4><p>…</p><h4 class="sk">To find</h4><p>…</p><h4 class="sk">Formula</h4><p>…</p><h4 class="sk">Solution</h4><p>…</p></details></div>
   </section>
   -->
 </main>

@@ -21,7 +21,7 @@ Build interactive, single-file HTML study pages, published as artifacts (or save
 
 Ask only what isn't already clear from the request:
 
-1. **Is this for a course?** If yes: which course, which chapter or chunk. A course page gets **revision tools and likely exam questions (with solutions)** on top of the standard features; a non-course page (general topic, one-off explainer) skips them.
+1. **Is this for a course?** If yes: which course, which chapter or chunk. A course page gets **a revision sheet and likely exam questions (with solutions)** on top of the standard features; a non-course page (general topic, one-off explainer) skips them.
 2. **Where should it be listed?** Directly on the master index, inside a course study index (which one), or nowhere. Skip this question if the master index setting is `none`.
 3. If the course's study index URL isn't known, ask for it — the page's back link needs it.
 
@@ -41,6 +41,7 @@ If the user has saved notes on how they want a course taught (memory, project in
 - Every diagram gets an explanation. Never ship a bare diagram.
 - Mark exam-important points with `.callout.imp` and common traps with `.callout.mistake`.
 - **Questions:** write every question out in full before its solution, never condensed. Answer every question; leave none unanswered. Tag PYQs with source, year and marks (e.g. `PYQ 2024 Midsem · 5M`).
+- **Solution format:** every worked solution (examples, PYQs, tutorial and likely questions) is laid out in four labelled steps, each an `h4.sk` heading: **Given** (the data, with units), **To find** (what is asked), **Formula** (the formula or rule used; for conceptual or design questions call it **Key idea**) and **Solution** (the working, step by step, ending with the boxed or bold answer).
 - At least 3 practice MCQs per topic, with plausible distractors and a `.why` explanation.
 - **Likely exam questions (course pages):** a final module of questions the exam is likely to ask, drawn from past papers and the syllabus. Write each question in full, tagged `Likely · Qn · xM`, with a complete worked solution inside `details.answer` ("Show solution"). No timed exam mode.
 - Diagrams are inline SVG, never ASCII. Use a `.stepper` (one `figure.fig.step` per state) for anything that evolves step by step.
@@ -74,7 +75,7 @@ Pick the closest row for an unlisted subject. The user's own course notes overri
 | Practice MCQs | Instant feedback; answers remembered | `data-answer` = 0-based index of the right option |
 | Show answer | `details.answer` | Use for every long-form solution |
 | Back link | Header links to the course study index | Fill `{{COURSE_INDEX_URL}}` |
-| **Course pages only:** revision tools | Cheat sheet (`.cheatsheet`) + flashcards (`.flashdeck`, term/answer cards) | One-page summary of formulas, definitions, key diagrams; 10+ flashcards |
+| **Course pages only:** revision sheet | A full revision sheet (`.cheatsheet`), grouped by module: every formula, definition, rule of thumb, common trap and the steps for each numerical type | Complete enough to revise the whole page from it alone. **No flashcards unless the user asks for them** (the `.flashdeck` markup stays in the template for that case) |
 | **Course pages only:** likely exam questions | Module of `.pyq` items tagged `Likely · Qn · xM`, each with a "Show solution" | Style them after the course's past papers; full solutions |
 
 Progress and scores live in the viewer's browser, per page — an index page can't show chapter progress, and nothing syncs across devices.
