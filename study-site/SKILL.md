@@ -30,6 +30,7 @@ If the user has saved notes on how they want a course taught (memory, project in
 ## 2. Gather material before building
 
 - Read every attached file fully: slides, notes, past papers, tutorial sheets.
+- Note the professor's name (handout or slides) and tally each past paper's marks per chapter or unit for the index's PYQ weightage.
 - Collect the past-year questions (PYQs) and tutorial questions belonging to each topic.
 - Silently fix errors in the source material; don't point them out unless asked.
 - Only then plan the topic list: one `<section class="topic">` per logical topic, small enough to finish in one sitting.
@@ -92,9 +93,10 @@ Progress and scores live in the viewer's browser, per page — an index page can
 
 For a course index or hub: minimal cards (see settings), same header (find icon + theme switch), scroll restore, light default. **Don't build index pages from the chapter template:** no progress ring, % strip, "Mark as done" tick boxes or stat counters — those belong only on chapter pages.
 
-- **Top of the index:** meta line, title, then **one line** saying which lectures it was built from (e.g. "Built from lectures 21–24 so far."). No intro paragraph describing the modules, what each contains or how long they take.
+- **Top of the index:** meta line, title, then **one line** naming the professor and saying which lectures it was built from (e.g. "Prof. A. Rao · Built from lectures 21–24 so far."). No intro paragraph describing the modules, what each contains or how long they take.
+- **PYQ weightage:** a separate section with its own heading ("PYQ weightage"), after the module cards — not lines under each card group. One row per chapter or unit: its name, the marks it carried in every past paper used as "Paper Year marks/total" (e.g. "Compre 2025 30/135 · Midsem 2025 40/105"), and a few words on what was asked. Count the marks from the papers themselves; leave out papers that didn't cover the unit.
 - **Module cards:** title (linked), section numbers and the "Mark done" toggle only. No status labels under a card ("Ready", "Not built yet" and the like).
-- **Leave out:** a full topic-by-topic breakdown of every module, and an exam-pattern / evaluation table copied from the course handout.
+- **Leave out:** a full topic-by-topic breakdown of every module, and an exam-pattern / evaluation table copied from the course handout. (The PYQ weightage section stays.)
 - **Past papers used:** a short list (chips) of only the papers the pages were built from, by name and year (e.g. "End-Semester Examination, 2025"). Tutorials used can go in one muted line under it. No table mapping each question to the module or topic where it's solved.
 
 ## 8. Build, publish, check
