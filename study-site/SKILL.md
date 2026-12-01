@@ -95,8 +95,8 @@ For a course index or hub: minimal cards (see settings), same header (find icon 
 
 - **Top of the index:** meta line, title, then **one line** naming the professor and saying which lectures it was built from (e.g. "Prof. A. Rao · Built from lectures 21–24 so far."). No intro paragraph describing the modules, what each contains or how long they take.
 - **PYQ weightage:** a separate section with its own heading ("PYQ weightage"), after the module cards — not lines under each card group. One row per chapter or unit: its name, the marks it carried in every past paper used as "Paper Year marks/total" (e.g. "Compre 2025 30/135 · Midsem 2025 40/105"), and a few words on what was asked. Count the marks from the papers themselves; leave out papers that didn't cover the unit.
-- **Module cards:** title (linked), section numbers and the "Mark done" toggle only. No status labels under a card ("Ready", "Not built yet" and the like).
-- **Leave out:** a full topic-by-topic breakdown of every module, and an exam-pattern / evaluation table copied from the course handout. (The PYQ weightage section stays.)
+- **Module cards:** a responsive grid (`repeat(auto-fill,minmax(15.5rem,1fr))`: three columns on desktop, one on phones). Each card: a small mono kicker with the module/chapter number, lectures and tutorials (e.g. "MODULE 3 · L30–L35 · TUT 10, 11"); the title; 3–5 short topic bullets; an **Open** button (filled) and a **Mark done** toggle (outline, turns green when done); and a muted footer with the question count and an estimated study time (e.g. "25 questions · about 2 h 5 min"). No status labels ("Ready", "Not built yet" and the like).
+- **Leave out:** a full topic-by-topic breakdown of every module beyond the card bullets, and an exam-pattern / evaluation table copied from the course handout. (The PYQ weightage section stays.)
 - **Past papers used:** a short list (chips) of only the papers the pages were built from, by name and year (e.g. "End-Semester Examination, 2025"). Tutorials used can go in one muted line under it. No table mapping each question to the module or topic where it's solved.
 
 ## 8. Build, publish, check
