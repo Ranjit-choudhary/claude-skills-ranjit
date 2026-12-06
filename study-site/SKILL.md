@@ -37,6 +37,7 @@ If the user has saved notes on how they want a course taught (memory, project in
 
 ## 3. Teaching rules (all subjects)
 
+- **Prefer the most intuitive method over the textbook formula.** Show the formula, but solve with the approach that makes the idea obvious. For averages (AMAT, CPI with stalls, multilevel caches, branch CPI, expected cost) use the **probability-weighted average**: list every outcome, its probability (summing to 1) and its total time/cost in a table, then sum probability × time, and note how it reduces to the textbook formula.
 - Assume no prior knowledge. Build from basics, define every term on first use, elaborate rather than compress.
 - Order inside each topic: **explanation → its diagram immediately after → explanation of the diagram → worked example → PYQs/tutorial questions → practice MCQs.** Never batch diagrams at the end.
 - Every diagram gets an explanation. Never ship a bare diagram.
