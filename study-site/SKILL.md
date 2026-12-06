@@ -43,7 +43,9 @@ If the user has saved notes on how they want a course taught (memory, project in
 - Mark exam-important points with `.callout.imp` and common traps with `.callout.mistake`.
 - **Questions:** write every question out in full before its solution, never condensed. Answer every question; leave none unanswered. Tag PYQs with source, year and marks (e.g. `PYQ 2024 Midsem · 5M`).
 - **Solution format:** every worked solution (examples, PYQs, tutorial and likely questions) is laid out in four labelled steps, each an `h4.sk` heading: **Given** (the data, with units), **To find** (what is asked), **Formula** (the formula or rule used; for conceptual or design questions call it **Key idea**) and **Solution** (the working, step by step, ending with the boxed or bold answer).
-- At least 3 practice MCQs per topic, with plausible distractors and a `.why` explanation.
+- At least 3 practice MCQs per topic, with plausible distractors and a `.why` explanation. Put 1–2 of them as a **"Quick check" at the end of each sub-topic** they test; the rest can sit in an end-of-chapter MCQ list.
+- **Missing past-paper questions:** if a paper question is known only by topic (the scan is incomplete or missing), don't leave a "send me the paper" note. Write an **estimated question** modelled on it, tagged `Estimated · modelled on <Paper Year Qn>`, at the same depth and with a full solution. The goal is to solve similar questions in the exam.
+- **After the syllabus ends:** drop "class is here" / "ahead of class" markers. Keep a marker only for textbook topics that were never in the lecture slides, labelled "Not in the lecture slides".
 - **Likely exam questions (course pages):** a final module of questions the exam is likely to ask, drawn from past papers and the syllabus. Write each question in full, tagged `Likely · Qn · xM`, with a complete worked solution inside `details.answer` ("Show solution"). No timed exam mode.
 - Diagrams are inline SVG, never ASCII. Use a `.stepper` (one `figure.fig.step` per state) for anything that evolves step by step.
 - No study schedules or day plans unless asked.
