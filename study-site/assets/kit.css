@@ -399,3 +399,8 @@ a.mcard:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:c
   .lab-b{padding:14px 16px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* module card: the link covers the card, the Mark done button sits above it (a button inside a link would open the module) */
+.mcard .mlink{position:absolute;inset:0;border-radius:inherit;z-index:1}.mcard .mdone{position:relative;z-index:2;cursor:pointer}
+div.mcard:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
+.mcard .mlink:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
