@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{COURSE_CODE}} · {{CHAPTER_TITLE}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<!-- Maths-heavy pages: uncomment
+<script>window.MathJax={tex:{inlineMath:[['$','$']]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script> -->
+<style>
+/*KIT_CSS*/
+/* ---- course accent: take the hue from the course's master-index card; keep >= 4.5:1 contrast ---- */
+:root{--acc:{{ACC_LIGHT}};--acc-soft:{{ACC_SOFT_LIGHT}};--acc-ink:#fff;--band:{{BAND_LIGHT}};--band-ink:#fff;--cta-ink:{{CTA_INK_LIGHT}}}
+[data-theme=dark]{--acc:{{ACC_DARK}};--acc-soft:{{ACC_SOFT_DARK}};--acc-ink:#111;--band:{{BAND_DARK}};--band-ink:#fff;--cta-ink:{{CTA_INK_DARK}}}
+/* ---- page-only styles (widgets) go here ---- */
+</style>
+</head>
+<!-- data-page: unique per page (storage key) · data-kind: chapter · data-est: total minutes -->
+<body data-page="{{PAGE_ID}}" data-kind="chapter" data-est="{{MINUTES}}">
+<header class="top" data-top data-back="{{COURSE_INDEX_URL}}" data-code="{{SHORT_CODE}}" data-label="Study index" data-crumb="{{CHAPTER_SHORT}}"></header>
+
+<section class="band"><div class="band-in"><div>
+  <p class="kick">{{COURSE_CODE}} · {{CHAPTER_NO}} · {{LECTURES / SECTIONS}}</p>
+  <h1>{{CHAPTER_TITLE}}</h1>
+  <p class="lede">{{One or two sentences: what this chapter lets you do.}}</p>
+  <div class="facts"><span>{{N}} parts · about {{T}}</span><span>{{N}} things to play with</span><span>{{N}} checks</span><span>{{N}} exam questions</span></div>
+  <button class="cta" data-continue><span data-ctext>Start reading</span> <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><small>Part 1</small></button>
+</div>
+<!-- Live hero: a small animated demo of the chapter's main idea, drawn by WIDGETS.hero below -->
+<div class="sim" data-live="demo" aria-label="Live demo"></div></div></section>
+
+<div class="wrap"><aside class="toc" data-toc-box aria-label="Contents"></aside><main class="read" data-content>
+
+<!-- ===== One part per sub-topic. id = storage key for "done"; data-title = short contents label ===== -->
+<section class="part" id="{{part-id}}" data-title="{{Short title}}" data-tick>
+  <div class="part-h"><span class="ix">Part 1 · Lec {{n}} · §{{x.y}}</span><h2>{{Part title}}</h2><p>About {{n}} minutes</p></div>
+  <p>{{Explanation from basics. Define each term the first time: <span class="gl" data-tip="Short definition">term</span>.}}</p>
+
+  <!-- Diagram right after the text it explains. svg.d inside .fig-b gets the copy-image button -->
+  <figure class="fig"><div class="fig-b fsc"><svg class="d" viewBox="0 0 600 200" role="img" aria-label="{{what it shows}}">
+    <rect class="g-box" x="20" y="60" width="160" height="70" rx="8"/><text class="g-t" x="100" y="100" text-anchor="middle">{{label}}</text>
+  </svg></div><figcaption>{{Caption}}</figcaption></figure>
+  <p><b>Reading the diagram.</b> {{Explain every part of it.}}</p>
+
+  <div class="note imp">{{Exam-important point.}}</div>
+  <div class="note mis">{{Common mistake.}}</div>
+  <!-- also: .note (plain), .note assume, .note misprint, .note ahead; data-label="..." overrides the label -->
+
+  <h3>{{Sub-heading}}</h3>
+  <div class="formula">{{formula, monospace}}</div>
+
+  <!-- Step-through: one .step per state, data-label = tab name -->
+  <div class="stepper">
+    <div class="step" data-label="{{Step 1}}"><figure class="fig"><div class="fig-b fsc"><svg class="d" viewBox="0 0 400 120"><text class="g-t" x="20" y="60">{{state 1}}</text></svg></div></figure><p class="step-text">{{what changed}}</p></div>
+    <div class="step" data-label="{{Step 2}}"><p class="step-text">{{...}}</p></div>
+  </div>
+
+  <!-- Pipeline / timing diagram from text: label | tokens per cycle (* stall, ~ flushed, ^ highlight, o bubble, . empty) -->
+  <div data-pipe data-start="1" data-note="{{optional note}}">
+lw $1,0($2) | IF ID EX MEM WB
+add $3,$1,$4 | . IF ID ID* EX MEM WB
+  </div>
+
+  <!-- Interactive lab: inputs + output, wired by a WIDGETS entry or a page script -->
+  <div class="fig lab" id="{{lab-id}}"><div class="lab-h"><b>{{Lab title}}</b><span class="pill">Interactive</span></div><div class="lab-b">
+    <p class="hint">{{What to try.}}</p>
+    <div class="ctrls"><label>{{Input}}<input type="number" value="1"></label></div>
+    <div class="out"></div>
+  </div></div>
+
+  <!-- Worked / past-paper question: Given → What it wants → Solution (→ Answer), revealed step by step -->
+  <div class="exq" data-kind="Question" data-tags="pp:{{EndSem 2025 Q3 · 10M}}|ex:{{Ex 4.8}}">
+    <div class="qx"><p>{{The full question text, never condensed.}}</p></div>
+    <div class="sol">
+      <section data-h="Given"><ul><li>{{data}}</li></ul></section>
+      <section data-h="What it wants"><p>{{the asks, in plain words}}</p></section>
+      <section data-h="Solution"><p>{{full working; for averages use a probability-weighted table}}</p></section>
+      <section data-h="Answer"><p><b>{{final}}</b></p></section>
+    </div>
+  </div>
+
+  <details class="more"><summary>{{Optional deeper aside}}</summary><p>{{...}}</p></details>
+  <!-- Quick checks for this part are placed here automatically from CHECKS entries with at:"{{part-id}}" -->
+</section>
+
+<!-- ===== Course pages: revision part ===== -->
+<section class="part" id="rev" data-title="Quick revision"><div class="part-h"><span class="ix">Revise</span><h2>Quick revision</h2><p>Where you stand, the whole chapter on one screen, then the flashcards.</p></div>
+  <div class="you" data-you></div>
+  <div class="cheat-h"><h3>Cheat sheet</h3><button class="btn" data-copycheat>Copy as text</button></div>
+  <dl class="cheat"><div><dt>{{Rule}}</dt><dd>{{formula or one-liner}}</dd></div></dl>
+  <h3>Flashcards</h3><p>Say the answer out loud, then flip. Mark each card and come back to the ones you missed.</p><div class="dk" data-dk></div>
+  <h3>More practice</h3><div data-checks-rest></div>
+</section>
+
+<!-- ===== Course pages: likely exam questions ===== -->
+<section class="part" id="likely" data-title="Exam questions"><div class="part-h"><span class="ix">Practise</span><h2>Likely exam questions</h2><p>Modelled on {{papers}}, with full solutions.</p></div>
+  <div class="exq" data-kind="Likely" data-tags="pp:Estimated · modelled on {{Paper Year Qn}}"><div class="qx"><p>{{...}}</p></div><div class="sol"><section data-h="Given"><p>{{...}}</p></section><section data-h="What it wants"><p>{{...}}</p></section><section data-h="Solution"><p>{{...}}</p></section></div></div>
+</section>
+
+</main></div>
+
+<script>
+/* Quick checks: at = part id (shown at the end of that part); no at = "More practice" in revision */
+window.CHECKS=[
+ {at:"{{part-id}}",q:"{{Question}}",o:["{{A}}","{{B}}","{{C}}","{{D}}"],a:0,why:"{{Why A is right}}",src:"{{optional source}}"}
+];
+/* Flashcards: [term, answer] */
+window.CARDS=[["{{Term}}","{{Answer}}"]];
+/* Page interactives: each init() runs after the engine. hero draws into .sim[data-live] */
+window.WIDGETS={
+ hero:{init(){const el=document.querySelector('[data-live]');if(!el)return;
+   el.innerHTML='<div class="sim-h"><b>{{Live: demo title}}</b></div><div class="ticker"><span>1</span><span>2</span><span>3</span></div><div class="sim-f"><span class="msg">{{Replace with a small animated demo of the chapter idea}}</span></div>';}}
+};
+</script>
+<script>
+/*KIT_JS*/
+</script>
+</body>
+</html>
