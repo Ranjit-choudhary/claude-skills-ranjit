@@ -52,6 +52,7 @@ If the user has saved notes on how they want a course taught (memory, project in
 - **Quick checks:** at least 3 per part in `window.CHECKS` with `at:"<part id>"`, plausible distractors and a `why`. Entries without `at` go to "More practice" in the revision part.
 - **Missing or incomplete past-paper questions:** write an estimated question modelled on it (`data-kind="Likely"`, tag `pp:Estimated · modelled on <Paper Year Qn>`) with a full solution. Never ask for the paper instead.
 - **After the syllabus ends:** no "class is here" markers. Keep `.note.ahead` (label "Not in the lecture slides") only for textbook topics that were never taught.
+- **Past-paper questions keep their exact wording.** Copy a PYQ word for word from the paper; never paraphrase it, shorten it or turn it into an MCQ while still tagging it with the paper. A practice question built from a PYQ is labelled as such and need not be an MCQ. If the paper is unreadable or missing, say so on the page (or write a clearly labelled estimated question).
 - **Simulators never replace written questions.** The user does not use simulators, so every preset or scenario a simulator or hero widget loads must also appear on the page as a written question with a full solution, next to the topic it tests.
 - Diagrams are inline SVG with the `g-*` classes (never ASCII). Anything that evolves step by step is a `.stepper`; pipeline/timing charts use `[data-pipe]` text rows.
 - No study schedules or day plans.
