@@ -52,6 +52,7 @@ If the user has saved notes on how they want a course taught (memory, project in
 - **Quick checks:** at least 3 per part in `window.CHECKS` with `at:"<part id>"`, plausible distractors and a `why`. Entries without `at` go to "More practice" in the revision part.
 - **Missing or incomplete past-paper questions:** write an estimated question modelled on it (`data-kind="Likely"`, tag `pp:Estimated · modelled on <Paper Year Qn>`) with a full solution. Never ask for the paper instead.
 - **After the syllabus ends:** no "class is here" markers. Keep `.note.ahead` (label "Not in the lecture slides") only for textbook topics that were never taught.
+- **Simulators never replace written questions.** The user does not use simulators, so every preset or scenario a simulator or hero widget loads must also appear on the page as a written question with a full solution, next to the topic it tests.
 - Diagrams are inline SVG with the `g-*` classes (never ASCII). Anything that evolves step by step is a `.stepper`; pipeline/timing charts use `[data-pipe]` text rows.
 - No study schedules or day plans.
 
